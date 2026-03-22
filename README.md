@@ -1,146 +1,172 @@
-<h1 align="center">🏥 Blockchain Health Insurance DApp 🛡️</h1>
-
 <div align="center">
-  <img src="https://img.shields.io/badge/Ethereum-3C3C3D?style=for-the-badge&logo=Ethereum&logoColor=white" alt="Ethereum" />
-  <img src="https://img.shields.io/badge/Solidity-%23363636.svg?style=for-the-badge&logo=solidity&logoColor=white" alt="Solidity" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite" />
-  <img src="https://img.shields.io/badge/Hardhat-FFF100?style=for-the-badge&logo=hardhat&logoColor=black" alt="Hardhat" />
-  <img src="https://img.shields.io/badge/IPFS-65C2CB?style=for-the-badge&logo=ipfs&logoColor=white" alt="IPFS" />
+  <h1>Blockchain Health Insurance DApp</h1>
+  <p>
+    <strong>A decentralized, automated, and transparent health insurance management system leveraging Ethereum smart contracts and IPFS storage.</strong>
+  </p>
+  <p>
+    <a href="https://github.com/akshya44/Blockchain-Health-Insurance-DApp/issues"><img src="https://img.shields.io/github/issues/akshya44/Blockchain-Health-Insurance-DApp" alt="Issues" /></a>
+    <a href="https://github.com/akshya44/Blockchain-Health-Insurance-DApp/network/members"><img src="https://img.shields.io/github/forks/akshya44/Blockchain-Health-Insurance-DApp" alt="Forks" /></a>
+    <a href="https://github.com/akshya44/Blockchain-Health-Insurance-DApp/stargazers"><img src="https://img.shields.io/github/stars/akshya44/Blockchain-Health-Insurance-DApp" alt="Stars" /></a>
+    <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  </p>
 </div>
 
-<br/>
+<br />
 
-> A decentralized, secure, and transparent health insurance management system built on the Ethereum blockchain. It automates policy creation, claim submission, eligibility verification, fraud detection, and payout settlement using smart contracts.
+## Table of Contents
 
----
-
-## 📌 Project Overview
-
-Traditional health insurance systems suffer from lack of transparency, delayed claim settlements, centralized control, and widespread fraud.
-This project leverages **blockchain technology** to provide a secure, transparent, and automated solution for managing health insurance workflows. 
-
-It utilizes **Ethereum smart contracts** for immutable on-chain logic and **IPFS** for off-chain storage of medical documents, ensuring data integrity while drastically reducing blockchain storage costs.
-
----
-
-## ✨ Key Features
-
-- **🛡️ Decentralized Policies:** Trustless policy creation and premium payments.
-- **⚡ Automated Claims:** Immediate claim submission and programmatic eligibility verification.
-- **🔍 Fraud Prevention:** Built-in duplicate claim detection and rigorous security checks.
-- **🔐 Secure Authentication:** Seamless wallet-based authentication using **MetaMask**.
-- **💸 Faster Payouts:** Direct wallet-to-wallet payout settlement.
-- **📜 Immutable Audit Trail:** Complete transparency through blockchain event logs.
-- **☁️ Off-Chain Storage:** Secure storage of medical documents using **IPFS**.
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Local Environment Setup](#local-environment-setup)
+- [Testing and Validation](#testing-and-validation)
+- [Future Roadmap](#future-roadmap)
+- [Contributors](#contributors)
 
 ---
 
-## 🧱 System Architecture & Workflow
+## Overview
 
-The architecture is divided into the Frontend (React.js), Smart Contracts (Solidity/Hardhat), and Decentralized Storage (IPFS). Here's how they interact:
+Traditional health insurance ecosystems often face challenges such as operational inefficiencies, lack of transparency, prolonged claim settlement durations, and systemic fraud. This project introduces a robust, blockchain-driven alternative designed to overhaul these workflows.
+
+By utilizing **Ethereum smart contracts**, this Decentralized Application (DApp) ensures automated, immutable, and trustless logic execution. Concurrently, **IPFS** is aggressively used for off-chain storage to secure sensitive medical data while mitigating prohibitively high on-chain storage costs.
+
+---
+
+## Architecture
+
+The system is compartmentalized into three primary vectors: the client interface, decentralized backend logic, and off-chain storage.
 
 ```mermaid
 sequenceDiagram
-    participant User as User / Wallet
-    participant Frontend as React DApp
-    participant IPFS as IPFS Storage
+    participant User as Policyholder (Wallet)
+    participant Client as Frontend Application
+    participant Storage as IPFS Network
     participant Contract as Ethereum Smart Contract
-    participant Admin as Admin / Approver
+    participant Admin as System Administrator
 
-    User->>Frontend: Connect MetaMask Wallet
-    User->>Frontend: Purchase Policy & Pay Premium
-    Frontend->>Contract: Transaction: Create Policy
-    Contract->>Contract: Validate Payment
-    Contract-->>Frontend: Policy Issued!
-    
-    User->>Frontend: Submit Medical Documents
-    Frontend->>IPFS: Upload Documents
-    IPFS-->>Frontend: Return IPFS Hash (CID)
-    
-    Frontend->>Contract: Submit Claim (IPFS Hash)
-    Contract->>Contract: Verify Eligibility & Duplicates
-    
-    Admin->>Contract: Review & Approve Claim
-    Contract->>User: Transfer Claim Payout (ETH)
+    User->>Client: Authenticate via Web3 Provider (MetaMask)
+    User->>Client: Purchase Policy / Emit Premium Transaction
+    Client->>Contract: execute on-chain `createPolicy()`
+    Contract->>Contract: Validate transaction value & data
+    Contract-->>Client: Policy successfully minted
+
+    User->>Client: Upload Medical Documentation
+    Client->>Storage: Pin document to IPFS
+    Storage-->>Client: Return immutable CID (Hash)
+
+    Client->>Contract: Submit Claim containing IPFS CID
+    Contract->>Contract: Verify cryptographically & check redundancy
+
+    Admin->>Contract: Review claim parameters (Approve/Reject)
+    Contract->>User: Execute automated Ethereum transfer on approval
 ```
 
 ---
 
-## ⚙️ Technologies Used
+## Features
 
-- **Blockchain:** Ethereum, Solidity, Hardhat
-- **Frontend:** React.js, Vite, TailwindCSS (if applicable)
-- **Web3 Integrations:** Ethers.js, MetaMask
-- **Decentralized Storage:** IPFS
-- **Backend/Tooling:** Node.js, NPM
+- **Decentralized Policy Management**: Autonomous creation of insurance policies with verifiable, real-time premium transactions.
+- **Automated Claim Processing**: Reduces bureaucratic latency by allowing direct on-chain submission and cryptographic eligibility validation.
+- **Fraud Mitigation**: Algorithmic checks embedded within the smart contract prevent duplicate or falsified claim submissions.
+- **Secure Authentication**: End-to-end user authentication secured natively by cryptographic wallet signatures (e.g., MetaMask).
+- **Direct Asset Settlement**: Payouts bypass intermediaries and are transferred directly from the contract to the claimant's wallet.
+- **Immutable Audit Trails**: System operations and state changes are permanently ledgered using standard Ethereum event logs.
 
 ---
 
-## 📂 Local Setup & Installation
+## Technology Stack
 
-Follow these steps to deploy the local environment and run the DApp:
+The architecture relies on an enterprise-grade Web3 stack:
+
+### Core Infrastructure
+- **Ethereum Network (Sepolia/Hardhat)**: Consensus and ledger maintenance.
+- **Solidity**: Turing-complete smart contract logic.
+- **IPFS (InterPlanetary File System)**: Decentralized, content-addressed storage mechanism.
+
+### Client Application
+- **React.js & Vite**: Component-based UI and high-performance build tooling.
+- **Ethers.js**: Abstraction layer for blockchain communication and transaction formatting.
+- **Tailwind CSS**: Utility-first CSS framework for scalable styling.
+
+### Development & Tooling
+- **Node.js**: Asynchronous runtime environment.
+- **Hardhat**: Ethereum development environment for compiling, deploying, testing, and debugging software.
+
+---
+
+## Getting Started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v16+)
-- [MetaMask Browser Extension](https://metamask.io/)
-- [Git](https://git-scm.com/)
 
-### Step-by-Step Guide
+Ensure the following dependencies are installed securely on your local environment before proceeding:
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/akshya44/Blockchain-Health-Insurance-DApp.git
+- [Node.js](https://nodejs.org/en/download/) (v16.x or newer strongly recommended)
+- [MetaMask](https://metamask.io/) corresponding browser extension
+- [Git](https://git-scm.com/) version control
 
-# 2. Navigate to the project directory
-cd Blockchain-Health-Insurance-DApp
+### Local Environment Setup
 
-# 3. Install NPM dependencies for the main project
-npm install
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/akshya44/Blockchain-Health-Insurance-DApp.git
+   cd Blockchain-Health-Insurance-DApp
+   ```
 
-# 4. Start the local Hardhat blockchain
-npx hardhat node
+2. **Install core project dependencies:**
+   ```bash
+   npm install
+   ```
 
-# 5. Open a NEW terminal, deploy smart contracts to the local network
-npx hardhat run scripts/deploy.js --network localhost
+3. **Initialize the local Hardhat consensus node:**
+   ```bash
+   npx hardhat node
+   ```
+   *(Keep this terminal active as it acts as your local blockchain instance)*
 
-# 6. Navigate to the frontend directory (if separated) or start frontend
-npm run dev
-```
-> **Note:** After running `npx hardhat node`, import one of the provided private keys into your MetaMask wallet to interact with the local DApp.
+4. **Deploy Smart Contracts:**
+   Open a separate terminal window to deploy the compiled binaries to the localized network.
+   ```bash
+   npx hardhat run scripts/deploy.js --network localhost
+   ```
 
----
+5. **Initialize the Client Interface:**
+   ```bash
+   npm run dev
+   ```
 
-## 🧪 Testing & Evaluation
-
-- **Network:** Deployed and evaluated securely on the Ethereum **Sepolia** test network.
-- **Scenarios Tested:**
-  - Valid and invalid claim submissions.
-  - Duplicate claim prevention.
-  - Insufficient balance handling and access control.
-  - Successful payout settlements directly to user addresses.
-- **Verification:** Action hashes and event logs successfully used to maintain an integrated audit trail.
-
----
-
-## 🚀 Future Enhancements
-
-- **🤖 AI Validation:** Implement AI-based automated medical document validation.
-- **📱 Mobile App:** Provide seamless mobile application support.
-- **⚡ Layer-2 Scaling:** Integrate L2 solutions (like Polygon or Arbitrum) for faster, low-cost transactions.
-- **🏛️ Institutional Integration:** Integrate with government healthcare schemes and Consortium blockchains.
+> **Configuration Note:** To interface securely with the local blockchain, authorize MetaMask to connect to `http://127.0.0.1:8545` and import one of the Hardhat-generated private keys.
 
 ---
 
-## 👨‍💻 Contributors
+## Testing and Validation
 
-- **Akshya Kumar Sahoo** – Requirement Analysis & System Design
-- **Roumya Ranjan Swain** – Smart Contract Development
-- **Anwesh Bal** – Frontend & Wallet Integration
-- **Sujal Das** – Off-Chain Storage & System Integration
-- **Saswat Kumar Behera** – Testing, Results & Evaluation
+Comprehensive unit and integration evaluations have been conducted to ensure the integrity of the contract implementation. 
 
-<br/>
-<div align="center">
-  <i>Developed with ❤️ for a decentralized, transparent future in Healthcare.</i>
-</div>
+- **Primary Network**: Extensively tested on the **Ethereum Sepolia** test network.
+- **Verification Vectors**:
+  - Valid boundary condition testing on claim approvals.
+  - Contract resilience against duplicate submissions and insufficient balance limits.
+  - Traceability evaluation utilizing transactional event hash auditing.
+
+---
+
+## Future Roadmap
+
+- **Machine Learning Integration**: Introduce off-chain Oracles capable of parsing and validating medical documents via Computer Vision/OCR.
+- **Layer-2 Rollups**: Integrate optimistic rollups (e.g., Arbitrum, Optimism) to exponentially decrease transaction latency and gas overhead.
+- **Mobile Client**: Build a complete native application leveraging React Native to expand accessibility.
+- **Multi-tenant Consortium**: Evolve architecture to act natively via an enterprise consortium blockchain allowing data federation between multiple hospital networks.
+
+---
+
+## Contributors
+
+* **Akshya Kumar Sahoo** – Systems Architecture and Requirement Analysis
+* **Roumya Ranjan Swain** – Smart Contract Protocol Implementation
+* **Anwesh Bal** – Client Interface and Wallet Interoperability
+* **Sujal Das** – IPFS Subsystem and API Integration
+* **Saswat Kumar Behera** – Security Testing and Quality Assurance Assurance
